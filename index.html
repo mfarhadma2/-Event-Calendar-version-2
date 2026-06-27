@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123f40">
+  <meta name="description" content="Betopia Limited event intelligence calendar and date-grouped list view for July 2026 through July 2027.">
+  <title>Betopia Events Intelligence | Calendar & List View</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to events</a>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Betopia Events Intelligence home">
+      <span class="brand-symbol" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <span class="wordmark">betop<span class="wordmark-i">i<i></i></span>a</span>
+        <span class="brand-subtitle">LIMITED · EVENT INTELLIGENCE</span>
+      </span>
+    </a>
+
+    <div class="top-actions">
+      <span class="coverage-chip">Jul 2026 — Jul 2027</span>
+      <button class="top-button" id="openWatchlistBtn" type="button" aria-label="Open watchlist">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4M12 16h.01"/></svg>
+        Watchlist <span class="button-count" id="watchlistCount">84</span>
+      </button>
+      <button class="top-button" id="exportBtn" type="button" aria-label="Export filtered events as CSV">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        Export
+      </button>
+    </div>
+  </header>
+
+  <main id="mainContent" class="page-shell">
+    <section class="hero-panel" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <span class="hero-kicker">FINAL MERGED BOSS-SUBMISSION DATASET</span>
+        <h1 id="heroTitle">Technology opportunities, organized for action.</h1>
+        <p>Review Betopia-relevant events in a traditional monthly calendar or a date-by-date management list. Both views use the same live filters and event details.</p>
+      </div>
+
+      <div class="metric-grid" aria-label="Dataset summary">
+        <button class="metric-card is-active" type="button" data-quick-filter="all">
+          <span class="metric-label">Relevant events</span>
+          <strong id="totalMetric">374</strong>
+          <span class="metric-note">Complete confirmed list</span>
+        </button>
+        <button class="metric-card" type="button" data-quick-filter="priority1">
+          <span class="metric-label">Priority 1</span>
+          <strong id="priorityMetric">146</strong>
+          <span class="metric-note">High management value</span>
+        </button>
+        <button class="metric-card" type="button" data-quick-filter="bangladesh">
+          <span class="metric-label">Bangladesh</span>
+          <strong id="bangladeshMetric">49</strong>
+          <span class="metric-note">Local opportunities</span>
+        </button>
+        <button class="metric-card" type="button" data-quick-filter="watchlist">
+          <span class="metric-label">Watchlist</span>
+          <strong id="watchlistMetric">84</strong>
+          <span class="metric-note">Verify before action</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="filter-panel" aria-label="Event filters">
+      <div class="filter-row">
+        <label class="search-field" for="searchInput">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="searchInput" type="search" autocomplete="off" placeholder="Search event, focus, country, owner or action…">
+          <kbd>/</kbd>
+        </label>
+
+        <label class="select-field">
+          <span>Priority</span>
+          <select id="priorityFilter" aria-label="Filter by management priority">
+            <option value="all">All priorities</option>
+          </select>
+        </label>
+
+        <label class="select-field">
+          <span>Opportunity</span>
+          <select id="opportunityFilter" aria-label="Filter by opportunity type">
+            <option value="all">All opportunity types</option>
+          </select>
+        </label>
+
+        <label class="select-field">
+          <span>Country</span>
+          <select id="countryFilter" aria-label="Filter by country">
+            <option value="all">All countries</option>
+          </select>
+        </label>
+
+        <label class="select-field">
+          <span>Mode</span>
+          <select id="modeFilter" aria-label="Filter by mode">
+            <option value="all">All modes</option>
+          </select>
+        </label>
+
+        <button class="reset-button" id="resetFiltersBtn" type="button">Reset</button>
+      </div>
+
+      <div class="filter-status-row">
+        <div id="activeFilterChips" class="active-chips" aria-live="polite"></div>
+        <p id="resultSummary" class="result-summary">374 matching events</p>
+      </div>
+    </section>
+
+    <section class="content-panel">
+      <div class="content-toolbar">
+        <div>
+          <p class="section-kicker" id="viewEyebrow">CALENDAR VIEW</p>
+          <h2 id="monthTitle">July 2026</h2>
+          <p class="toolbar-note" id="viewDescription">Select a date to review every event active on that day.</p>
+        </div>
+
+        <div class="toolbar-actions">
+          <div class="view-switch" role="group" aria-label="Switch event view">
+            <button class="view-button is-active" id="calendarViewBtn" type="button" data-view="calendar" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+              Calendar
+            </button>
+            <button class="view-button" id="listViewBtn" type="button" data-view="list" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r=".5"/><circle cx="3.5" cy="12" r=".5"/><circle cx="3.5" cy="18" r=".5"/></svg>
+              List
+            </button>
+          </div>
+
+          <div class="month-controls">
+            <button class="icon-control" id="prevMonthBtn" type="button" aria-label="Previous month">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <select id="monthJump" class="month-jump" aria-label="Jump to month"></select>
+            <button class="icon-control" id="nextMonthBtn" type="button" aria-label="Next month">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="calendarView" class="view-pane is-active">
+        <div class="calendar-layout">
+          <div class="calendar-area">
+            <div id="opportunityLegend" class="legend" aria-label="Opportunity type color legend"></div>
+            <div class="weekday-row" aria-hidden="true">
+              <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+            </div>
+            <div id="calendarGrid" class="calendar-grid" role="grid" aria-labelledby="monthTitle"></div>
+            <div class="calendar-footnote">
+              <span><i class="priority-key p1"></i> Priority 1</span>
+              <span><i class="priority-key p2"></i> Priority 2</span>
+              <span><i class="priority-key p3"></i> Priority 3</span>
+              <span>Multi-day events appear on every active date.</span>
+            </div>
+          </div>
+
+          <aside class="month-sidebar" aria-labelledby="monthSidebarTitle">
+            <div class="sidebar-heading">
+              <div>
+                <p class="section-kicker">MONTH OVERVIEW</p>
+                <h3 id="monthSidebarTitle">Events This Month</h3>
+              </div>
+              <span id="monthEventCount" class="count-pill">0</span>
+            </div>
+            <div id="monthInsight" class="month-insight"></div>
+            <div id="monthEventList" class="month-event-list"></div>
+          </aside>
+        </div>
+      </div>
+
+      <div id="listView" class="view-pane" hidden>
+        <div class="list-summary">
+          <div>
+            <strong id="listUniqueCount">0 unique events</strong>
+            <span id="listAppearanceCount">0 date entries</span>
+          </div>
+          <p>Events are grouped under each date they are active. A multi-day event therefore appears in each relevant date section.</p>
+        </div>
+        <div id="dateGroupedList" class="date-grouped-list"></div>
+      </div>
+    </section>
+
+    <section class="source-note">
+      <span class="source-icon" aria-hidden="true">i</span>
+      <div>
+        <strong>Management-use guidance</strong>
+        <p>The 374-event list is the confirmed/relevant submission set. The separate 84-item watchlist requires further verification before payment, travel, sponsorship, or management commitment.</p>
+      </div>
+      <span class="source-file">Source: final merged Excel workbook</span>
+    </section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop" hidden>
+    <section id="dateModal" class="modal-shell" role="dialog" aria-modal="true" aria-labelledby="dateModalTitle" hidden>
+      <header class="modal-header">
+        <div>
+          <p class="section-kicker">DATE AGENDA</p>
+          <h2 id="dateModalTitle">Events</h2>
+          <p id="dateModalSubtitle"></p>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close modal">×</button>
+      </header>
+      <div id="dateModalBody" class="modal-body"></div>
+    </section>
+
+    <section id="detailModal" class="modal-shell detail-modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+      <header class="modal-header detail-header">
+        <button id="detailBackBtn" class="back-button" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          Back
+        </button>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close modal">×</button>
+      </header>
+      <div id="detailBody" class="modal-body"></div>
+    </section>
+
+    <section id="watchlistModal" class="modal-shell watchlist-modal" role="dialog" aria-modal="true" aria-labelledby="watchlistTitle" hidden>
+      <header class="modal-header">
+        <div>
+          <p class="section-kicker">VERIFY BEFORE ACTION</p>
+          <h2 id="watchlistTitle">Event Watchlist</h2>
+          <p>Items retained for future verification or more precise official details.</p>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close modal">×</button>
+      </header>
+      <div class="watchlist-toolbar">
+        <label class="search-field compact" for="watchlistSearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="watchlistSearch" type="search" placeholder="Search watchlist…">
+        </label>
+        <span id="watchlistResultCount" class="count-pill">84</span>
+      </div>
+      <div id="watchlistBody" class="modal-body"></div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/events.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
