@@ -1209,3 +1209,49 @@ button.day-cell:hover {
   .agenda-card { padding: 13px; gap: 10px; }
   .agenda-main h4 { font-size: 15px; }
 }
+
+
+/* Verified link panel */
+.event-links-panel {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: linear-gradient(135deg, rgba(15,119,120,.07), rgba(224,120,51,.08));
+}
+.event-links-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
+.event-links-heading span { color: var(--muted); font-size: 10px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+.event-links-heading strong { color: var(--brand-teal); font-size: 13px; }
+.event-link-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+.event-link-card { min-width: 0; padding: 13px; border: 1px solid rgba(18,63,64,.13); border-radius: 14px; background: rgba(255,255,255,.92); }
+.event-link-card.primary { border-color: rgba(224,120,51,.26); }
+.event-link-label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 10px; font-weight: 900; letter-spacing: .07em; text-transform: uppercase; }
+.event-link-button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; width: 100%; padding: 0 12px; border-radius: 11px; color: #fff; background: var(--brand-teal); text-decoration: none; font-size: 12px; font-weight: 900; }
+.event-link-card.primary .event-link-button { background: var(--brand-orange); }
+.event-link-button:hover { filter: brightness(.92); transform: translateY(-1px); }
+.event-link-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.event-link-raw { display: block; margin-top: 8px; overflow: hidden; color: #456061; font-size: 10px; line-height: 1.35; text-decoration: underline; text-overflow: ellipsis; white-space: nowrap; }
+.event-link-tba { display: flex; align-items: center; justify-content: center; min-height: 40px; border: 1px dashed #b9c5c5; border-radius: 11px; color: #718181; background: #f5f8f8; font-size: 12px; font-weight: 850; }
+.watch-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 11px; }
+.watch-links .event-link-card { padding: 10px; }
+.watch-links .event-link-button { min-height: 36px; font-size: 11px; }
+.watch-verification { margin: 10px 0 0; color: var(--muted); font-size: 10px; line-height: 1.45; }
+.watch-verification strong { color: var(--brand-teal); }
+
+/* Quiet developer credit */
+.developer-credit { position: fixed; z-index: 250; left: 12px; bottom: 12px; }
+.developer-credit-button { display: grid; place-items: center; width: 29px; height: 29px; border: 1px solid rgba(18,63,64,.18); border-radius: 50%; color: rgba(18,63,64,.52); background: rgba(255,255,255,.68); box-shadow: 0 5px 18px rgba(18,63,64,.08); cursor: pointer; opacity: .48; backdrop-filter: blur(8px); transition: opacity .18s ease, transform .18s ease, background .18s ease; }
+.developer-credit-button:hover, .developer-credit-button:focus-visible { opacity: 1; transform: translateY(-1px); background: #fff; }
+.developer-credit-button span:first-child { font-size: 9px; font-weight: 950; letter-spacing: -.08em; }
+.developer-credit-panel { position: absolute; left: 0; bottom: 38px; width: max-content; max-width: min(260px, calc(100vw - 24px)); padding: 10px 12px; border: 1px solid rgba(18,63,64,.14); border-radius: 11px; color: #fff; background: rgba(18,63,64,.96); box-shadow: var(--shadow); animation: credit-in .16s ease; }
+.developer-credit-panel[hidden] { display: none !important; }
+.developer-credit-panel span { display: block; margin-bottom: 2px; color: rgba(255,255,255,.63); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.developer-credit-panel strong { font-size: 12px; }
+@keyframes credit-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important; }
+
+@media (max-width: 720px) {
+  .event-link-grid, .watch-links { grid-template-columns: 1fr; }
+  .event-links-heading { align-items: flex-start; flex-direction: column; gap: 3px; }
+  .developer-credit { left: 8px; bottom: 8px; }
+}

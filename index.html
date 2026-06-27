@@ -24,7 +24,7 @@
       <span class="coverage-chip">Jul 2026 — Jul 2027</span>
       <button class="top-button" id="openWatchlistBtn" type="button" aria-label="Open watchlist">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M12 8v4M12 16h.01"/></svg>
-        Watchlist <span class="button-count" id="watchlistCount">84</span>
+        Watchlist <span class="button-count" id="watchlistCount">70</span>
       </button>
       <button class="top-button" id="exportBtn" type="button" aria-label="Export filtered events as CSV">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
@@ -36,7 +36,7 @@
   <main id="mainContent" class="page-shell">
     <section class="hero-panel" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <span class="hero-kicker">FINAL MERGED BOSS-SUBMISSION DATASET</span>
+        <span class="hero-kicker">LINKS-VERIFIED BOSS-SUBMISSION DATASET</span>
         <h1 id="heroTitle">Technology opportunities, organized for action.</h1>
         <p>Review Betopia-relevant events in a traditional monthly calendar or a date-by-date management list. Both views use the same live filters and event details.</p>
       </div>
@@ -44,12 +44,12 @@
       <div class="metric-grid" aria-label="Dataset summary">
         <button class="metric-card is-active" type="button" data-quick-filter="all">
           <span class="metric-label">Relevant events</span>
-          <strong id="totalMetric">374</strong>
-          <span class="metric-note">Complete confirmed list</span>
+          <strong id="totalMetric">385</strong>
+          <span class="metric-note">Verified event and website links</span>
         </button>
         <button class="metric-card" type="button" data-quick-filter="priority1">
           <span class="metric-label">Priority 1</span>
-          <strong id="priorityMetric">146</strong>
+          <strong id="priorityMetric">149</strong>
           <span class="metric-note">High management value</span>
         </button>
         <button class="metric-card" type="button" data-quick-filter="bangladesh">
@@ -59,7 +59,7 @@
         </button>
         <button class="metric-card" type="button" data-quick-filter="watchlist">
           <span class="metric-label">Watchlist</span>
-          <strong id="watchlistMetric">84</strong>
+          <strong id="watchlistMetric">70</strong>
           <span class="metric-note">Verify before action</span>
         </button>
       </div>
@@ -106,7 +106,7 @@
 
       <div class="filter-status-row">
         <div id="activeFilterChips" class="active-chips" aria-live="polite"></div>
-        <p id="resultSummary" class="result-summary">374 matching events</p>
+        <p id="resultSummary" class="result-summary">385 matching events</p>
       </div>
     </section>
 
@@ -188,9 +188,9 @@
       <span class="source-icon" aria-hidden="true">i</span>
       <div>
         <strong>Management-use guidance</strong>
-        <p>The 374-event list is the confirmed/relevant submission set. The separate 84-item watchlist requires further verification before payment, travel, sponsorship, or management commitment.</p>
+        <p>The 385-event list is the confirmed/relevant submission set with separate organizer and official-event links. The separate 70-item watchlist requires further verification before payment, travel, sponsorship, or management commitment.</p>
       </div>
-      <span class="source-file">Source: final merged Excel workbook</span>
+      <span class="source-file">Source: links-verified Excel workbook</span>
     </section>
   </main>
 
@@ -232,10 +232,21 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <input id="watchlistSearch" type="search" placeholder="Search watchlist…">
         </label>
-        <span id="watchlistResultCount" class="count-pill">84</span>
+        <span id="watchlistResultCount" class="count-pill">70</span>
       </div>
       <div id="watchlistBody" class="modal-body"></div>
     </section>
+  </div>
+
+
+  <div class="developer-credit" id="developerCredit">
+    <button id="developerCreditBtn" class="developer-credit-button" type="button" aria-expanded="false" aria-controls="developerCreditPanel" title="About this page">
+      <span aria-hidden="true">&lt;/&gt;</span><span class="sr-only">Developer credit</span>
+    </button>
+    <div id="developerCreditPanel" class="developer-credit-panel" hidden>
+      <span>Developed by</span>
+      <strong>Md Farhad Mahamud</strong>
+    </div>
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

@@ -67,7 +67,10 @@
     watchlistSearch: document.getElementById('watchlistSearch'),
     watchlistResultCount: document.getElementById('watchlistResultCount'),
     watchlistBody: document.getElementById('watchlistBody'),
-    toast: document.getElementById('toast')
+    toast: document.getElementById('toast'),
+    developerCredit: document.getElementById('developerCredit'),
+    developerCreditBtn: document.getElementById('developerCreditBtn'),
+    developerCreditPanel: document.getElementById('developerCreditPanel')
   };
 
   const parseISO = (value) => {
@@ -116,7 +119,8 @@
     _end: parseISO(event.endDate),
     _search: [
       event.event, event.opportunity, event.country, event.city, event.mode,
-      event.focus, event.why, event.action, event.owner, event.status, event.fee
+      event.focus, event.why, event.action, event.owner, event.status, event.fee,
+      event.organizer, event.organizerWebsite, event.officialUrl, event.linkVerification
     ].join(' ').toLowerCase()
   }));
 
@@ -546,16 +550,26 @@
     </div>
   `;
 
+  const linkCard = (label, url, kind = 'secondary') => {
+    const available = isHttpUrl(url);
+    return `
+      <section class="event-link-card ${kind}">
+        <span class="event-link-label">${esc(label)}</span>
+        ${available ? `
+          <a class="event-link-button" href="${esc(url)}" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
+            ${kind === 'primary' ? 'Open Official Event Page' : 'Open Organizer Website'}
+          </a>
+          <a class="event-link-raw" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(url)}</a>
+        ` : `<span class="event-link-tba">TBA</span>`}
+      </section>
+    `;
+  };
+
   const openDetail = (id, fromDate = false) => {
     const event = getEventById(id);
     if (!event) return;
     state.returnToDate = fromDate && Boolean(state.contextDate);
-    const officialLink = isHttpUrl(event.url) ? `
-      <a class="official-link" href="${esc(event.url)}" target="_blank" rel="noopener noreferrer">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>
-        Open official event page
-      </a>
-    ` : '';
 
     els.detailBackBtn.innerHTML = state.returnToDate
       ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back to date'
@@ -576,6 +590,7 @@
         ${detailField('Event ID', event.id)}
         ${detailField('Management Priority', event.priority)}
         ${detailField('Opportunity Type', event.opportunity)}
+        ${detailField('Organizer', event.organizer, 'wide')}
         ${detailField('Start Date', event._start ? formatDate(event._start) : 'TBA')}
         ${detailField('End Date', event._end ? formatDate(event._end) : 'TBA')}
         ${detailField('Format / Mode', event.mode)}
@@ -584,7 +599,8 @@
         ${detailField('Event Focus', event.focus, 'full')}
         ${detailField('Suggested Owner', event.owner, 'wide')}
         ${detailField('Published Fee', event.fee)}
-        ${detailField('Registration Status', event.status, 'full')}
+        ${detailField('Registration Status', event.status, 'wide')}
+        ${detailField('Link Verification', event.linkVerification, 'full')}
       </dl>
 
       <div class="detail-callouts">
@@ -597,7 +613,16 @@
           <p>${esc(event.action || 'No action recommendation was supplied.')}</p>
         </section>
       </div>
-      ${officialLink}
+      <section class="event-links-panel">
+        <div class="event-links-heading">
+          <span>Direct access</span>
+          <strong>Verified event links</strong>
+        </div>
+        <div class="event-link-grid">
+          ${linkCard('Organizer Website', event.organizerWebsite, 'secondary')}
+          ${linkCard('Official Event URL', event.officialUrl, 'primary')}
+        </div>
+      </section>
     `;
     showModal(els.detailModal);
   };
@@ -613,7 +638,8 @@
   const renderWatchlist = () => {
     const query = els.watchlistSearch.value.trim().toLowerCase();
     const items = WATCHLIST.filter((item) => [
-      item.event, item.opportunity, item.country, item.city, item.why, item.verify, item.status
+      item.event, item.opportunity, item.organizer, item.country, item.city, item.why, item.verify, item.status,
+      item.organizerWebsite, item.officialUrl, item.linkVerification
     ].join(' ').toLowerCase().includes(query));
     els.watchlistResultCount.textContent = items.length;
 
@@ -628,7 +654,7 @@
           <span class="badge opportunity-badge">${esc(item.opportunity || 'Watchlist')}</span>
         </span>
         <h3>${esc(item.event)}</h3>
-        <p class="watch-meta">${esc(item.country || 'Country TBA')}${item.city ? ` · ${esc(item.city)}` : ''} · ${esc(watchDateRange(item))}</p>
+        <p class="watch-meta">${esc(item.organizer || 'Organizer TBA')} · ${esc(item.country || 'Country TBA')}${item.city ? ` · ${esc(item.city)}` : ''} · ${esc(watchDateRange(item))}</p>
         <section class="watch-section">
           <strong>Why it may matter</strong>
           <p>${esc(item.why || 'Potential opportunity retained for monitoring.')}</p>
@@ -637,7 +663,11 @@
           <strong>Must be verified</strong>
           <p>${esc(item.verify || 'Confirm official event details and registration status.')}</p>
         </section>
-        ${isHttpUrl(item.url) ? `<a class="watch-link" href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">Open available source →</a>` : ''}
+        <div class="watch-links">
+          ${linkCard('Organizer Website', item.organizerWebsite, 'secondary')}
+          ${linkCard('Event / Listing URL', item.officialUrl, 'primary')}
+        </div>
+        <p class="watch-verification"><strong>Link verification:</strong> ${esc(item.linkVerification || 'TBA')}</p>
       </article>
     `).join('')}</div>`;
   };
@@ -654,12 +684,14 @@
     const headers = [
       'Event ID', 'Management Priority', 'Event', 'Opportunity Type', 'Country', 'City / Venue',
       'Start Date', 'End Date', 'Mode', 'Event Focus', 'Why It Matters to Betopia',
-      'Recommended Action', 'Suggested Owner', 'Published Fee', 'Registration Status', 'Official Event Link'
+      'Recommended Action', 'Suggested Owner', 'Published Fee', 'Registration Status', 'Organizer',
+      'Organizer Website', 'Official Event URL', 'Link Verification'
     ];
     const rows = filtered.map((event) => [
       event.id, event.priority, event.event, event.opportunity, event.country, event.city,
       event.startDate, event.endDate, event.mode, event.focus, event.why,
-      event.action, event.owner, event.fee, event.status, event.url
+      event.action, event.owner, event.fee, event.status, event.organizer,
+      event.organizerWebsite, event.officialUrl, event.linkVerification
     ]);
     const csv = '\uFEFF' + [headers, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
@@ -757,6 +789,20 @@
     els.watchlistSearch.addEventListener('input', renderWatchlist);
     els.exportBtn.addEventListener('click', exportCsv);
 
+    els.developerCreditBtn?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isOpen = !els.developerCreditPanel.hidden;
+      els.developerCreditPanel.hidden = isOpen;
+      els.developerCreditBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    els.developerCreditPanel?.addEventListener('click', (event) => event.stopPropagation());
+    document.addEventListener('click', () => {
+      if (els.developerCreditPanel && !els.developerCreditPanel.hidden) {
+        els.developerCreditPanel.hidden = true;
+        els.developerCreditBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
     els.activeFilterChips.addEventListener('click', (event) => {
       const button = event.target.closest('[data-clear-filter]');
       if (button) clearFilter(button.dataset.clearFilter);
@@ -766,6 +812,11 @@
     els.modalBackdrop.addEventListener('click', (event) => { if (event.target === els.modalBackdrop) closeModal(); });
 
     document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && els.developerCreditPanel && !els.developerCreditPanel.hidden) {
+        els.developerCreditPanel.hidden = true;
+        els.developerCreditBtn.setAttribute('aria-expanded', 'false');
+        return;
+      }
       if (event.key === 'Escape' && !els.modalBackdrop.hidden) {
         closeModal();
         return;
